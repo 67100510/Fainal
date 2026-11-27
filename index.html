@@ -3,172 +3,165 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHROMAVEIL — ปลุกพลังคืนสีสัน</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <title>คืนสุดท้ายก่อนสีจะหายไป</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="Style.css" />
 </head>
 <body class="mode-dawn">
-
   <main class="stage-wrapper">
 
-    <!-- 1. หน้าแรก (รูปทรงอิสระ รองรับ PNG) -->
-    <section id="screen-landing" class="scene-box active">
-      <div class="cover-artwork" id="cover-slot">
-        <!-- เมื่อมีไฟล์ภาพหน้าปก PNG ให้เปลี่ยนเป็น <img src="cover-art.png" alt="Chromaveil" class="freeform-img"> -->
-        <img src="HOME/มีม1.jpeg" alt="Chromaveil" class="freeform-img"></div>
+    <!-- 1. หน้าปก -->
+    <section id="screen-cover" class="scene-box active">
+      <div class="cover-artwork" id="cover-visual">
+        <img src="../HOME/ปก.png" alt="คืนสุดท้ายก่อนสีจะหายไป" class="cover-logo-img" />
       </div>
 
-      <span class="eyebrow-tag">CHRONICLE OF AWAKENING</span>
-      <h1 class="brand-title">CHROMAVEIL</h1>
       <p class="prologue-copy">
-        ในเมืองที่แสงสีกำลังเลือนหาย เรายังไม่รู้เลยว่าพลังที่ซ่อนอยู่ในตัวคืออะไร<br>
-        ลองออกเดินและตัดสินใจดูสักตั้ง เพื่อปลุกตัวตนที่แท้จริงและดึงสีสันกลับคืนมา
+        เมืองกำลังจืดชืดไร้สีสัน ออกเดินแก้โจทย์เฉพาะหน้าไปทีละฉาก<br />
+        เพื่อปลุกพลังในตัวเราให้ตื่นขึ้นมาคืนสีให้ทั้งเมือง
       </p>
-      <button id="btn-start" class="action-btn">ออกเดินปลุกพลัง</button>
+
+      <button type="button" id="btn-start" class="action-btn">เริ่มออกเดินทาง</button>
     </section>
 
-    <!-- 2. หน้าคำถาม (ไม่มีภาพประกอบใหญ่ + แถบปลุกพลัง/คืนสีสัน) -->
+    <!-- 2. หน้าคำถาม -->
     <section id="screen-quiz" class="scene-box">
-      <header class="status-bar">
-        <span id="act-label">องก์ที่ 1</span>
-        <span id="awakening-label">พลังตื่นขึ้น 0%</span>
-      </header>
+      <div class="status-bar">
+        <span id="scene-header" class="scene-top-title">ฉาก 1.1</span>
+        <span id="chroma-percent">สีสันกลับมา 0%</span>
+      </div>
       <div class="chroma-bar">
-        <div id="chroma-progress" class="chroma-fill"></div>
+        <div id="chroma-fill" class="chroma-fill"></div>
       </div>
 
       <div class="prompt-block">
-        <h2 id="prompt-heading" class="prompt-heading">ฉากที่ 1</h2>
-        <p id="prompt-story" class="prompt-story">เนื้อเรื่อง...</p>
+        <p id="scene-story" class="prompt-story"></p>
       </div>
 
-      <div id="option-stack" class="option-stack"></div>
+      <div id="option-container" class="option-stack"></div>
+
+      <div class="quiz-nav-row">
+        <button type="button" id="btn-prev-question" class="ghost-btn">← ย้อนกลับ</button>
+      </div>
     </section>
 
-   <!-- 3. หน้าคั่นกวนๆ แบบสุ่ม (ไม่เกิน 2 หน้าต่อรอบ) -->
+    <!-- 3. หน้าคั่น -->
     <section id="screen-interlude" class="scene-box">
       <div class="chroma-bar">
         <div id="interlude-chroma-fill" class="chroma-fill"></div>
       </div>
 
-      <p id="interlude-msg" class="interlude-msg"></p>
+      <p id="interlude-msg" class="interlude-copy"></p>
 
-      <div class="interlude-artwork" id="interlude-visual">
-        <!-- เมื่อวาดรูปคั่นเสร็จ เปลี่ยนเป็น <img src="ชื่อไฟล์รูปคั่น.png" alt="Interlude" class="freeform-img"> -->
-      </div>
+      <div class="interlude-artwork" id="interlude-visual"></div>
 
-      <div id="interlude-actions" class="option-stack"></div>
+      <div id="interlude-actions" class="interlude-cta"></div>
     </section>
 
-    <!-- 4. บัตรผ่านผู้ตื่นรู้ (ข้ามได้) -->
+    <!-- 4. หน้ากรอกข้อมูลก่อนดูผลลัพธ์ -->
     <section id="screen-pass" class="scene-box">
       <span class="eyebrow-tag">GATEWAY PASS</span>
-      <h2 class="prompt-heading">บันทึกข้อมูลก่อนขึ้นเวที</h2>
-      <p class="prompt-story">กรอกเฉพาะส่วนที่อยากแชร์ หรือกดข้ามไปดูพลังของตัวเองได้ทันที</p>
+      <h2 class="section-heading">บันทึกข้อมูลก่อนขึ้นเวที</h2>
+      <p class="section-sub">กรอกเฉพาะส่วนที่อยากแชร์ หรือกดข้ามไปดูพลังของตัวเองได้ทันที</p>
 
       <form id="pass-form" class="entry-form">
         <div class="field-item">
-          <label>1. ชื่อเล่นของเรา</label>
-          <input type="text" name="nickname" placeholder="พิมพ์ชื่อเล่น..." />
+          <label for="input-nickname">1. ชื่อเล่นของเรา</label>
+          <input type="text" id="input-nickname" placeholder="พิมพ์ชื่อเล่น" />
         </div>
+
         <div class="field-item">
-          <label>2. ตอนนี้เรียนอยู่ชั้นไหน</label>
-          <select name="grade">
-            <option value="">-- ไม่ระบุ --</option>
+          <label for="input-grade">2. ตอนนี้เรียนอยู่ชั้นไหน</label>
+          <select id="input-grade">
+            <option value="">- ไม่ระบุ -</option>
             <option value="ม.4">ม.4</option>
             <option value="ม.5">ม.5</option>
             <option value="ม.6">ม.6</option>
-            <option value="ปวช.">ปวช.</option>
-            <option value="ปวส.">ปวส.</option>
-            <option value="อื่นๆ">อื่น ๆ</option>
+            <option value="ปวช./ปวส.">ปวช. / ปวส.</option>
+            <option value="เด็กซิ่ว/อื่นๆ">เด็กซิ่ว / อื่นๆ</option>
           </select>
         </div>
+
         <div class="field-item">
-          <label>3. เรียนสายอะไรอยู่</label>
-          <input type="text" name="stream" placeholder="เช่น วิทย์-คณิต, ศิลป์-คำนวณ, ศิลป์-ภาษา, สายอาชีพ..." />
+          <label for="input-track">3. เรียนสายอะไรอยู่</label>
+          <input type="text" id="input-track" placeholder="เช่น วิทย์-คณิต, ศิลป์-คำนวณ, คอมพิวเตอร์" />
         </div>
+
         <div class="field-item">
-          <label>4. อยู่จังหวัดอะไร</label>
-          <input type="text" name="province" placeholder="ระบุจังหวัด..." />
+          <label for="input-province">4. อยู่จังหวัดอะไร</label>
+          <input type="text" id="input-province" placeholder="ระบุจังหวัด" />
         </div>
+
         <div class="field-item">
-          <label>5. รู้จักคณะนี้จากที่ไหน</label>
-          <select name="source">
-            <option value="">-- ไม่ระบุ --</option>
-            <option value="Facebook">Facebook</option>
-            <option value="Instagram">Instagram</option>
+          <label for="input-source">5. รู้จักคณะนี้จากที่ไหน</label>
+          <select id="input-source">
+            <option value="">- ไม่ระบุ -</option>
             <option value="TikTok">TikTok</option>
-            <option value="เพื่อนหรือรุ่นพี่">เพื่อนหรือรุ่นพี่</option>
-            <option value="ครูแนะแนว">ครูแนะแนว</option>
-            <option value="งานกิจกรรม">งานกิจกรรม</option>
-            <option value="อื่นๆ">อื่น ๆ</option>
+            <option value="Instagram/Facebook">Instagram / Facebook</option>
+            <option value="เพื่อน/รุ่นพี่แนะนำ">เพื่อน / รุ่นพี่แนะนำ</option>
+            <option value="งานแนะแนว/Open House">งานแนะแนว / Open House</option>
+            <option value="ค้นหาเอง">ค้นหาเอง</option>
           </select>
         </div>
+
         <div class="field-item">
           <label>6. สิ่งที่ให้ความสำคัญในการเลือกคณะ (เลือกได้ไม่เกิน 2 ข้อ)</label>
-          <div class="check-matrix" id="priority-matrix">
-            <label><input type="checkbox" value="ค่าเทอม"> ค่าเทอม</label>
-            <label><input type="checkbox" value="ทุนการศึกษา"> ทุนการศึกษา</label>
-            <label><input type="checkbox" value="ชื่อเสียงมหาวิทยาลัย"> ชื่อเสียงมหาวิทยาลัย</label>
-            <label><input type="checkbox" value="อาชีพหลังเรียนจบ"> อาชีพหลังเรียนจบ</label>
-            <label><input type="checkbox" value="ผลงานของรุ่นพี่"> ผลงานของรุ่นพี่</label>
-            <label><input type="checkbox" value="การเดินทาง"> การเดินทาง</label>
-            <label><input type="checkbox" value="ความชอบของตัวเอง"> ความชอบของตัวเอง</label>
-            <label><input type="checkbox" value="ผู้ปกครองสนับสนุน"> ผู้ปกครองสนับสนุน</label>
+          <div class="check-matrix">
+            <label class="check-pill"><input type="checkbox" name="priority" value="ค่าเทอม" /> ค่าเทอม</label>
+            <label class="check-pill"><input type="checkbox" name="priority" value="ชื่อเสียงมหาวิทยาลัย" /> ชื่อเสียงมหาวิทยาลัย</label>
+            <label class="check-pill"><input type="checkbox" name="priority" value="ผลงานของรุ่นพี่" /> ผลงานของรุ่นพี่</label>
+            <label class="check-pill"><input type="checkbox" name="priority" value="ทุนการศึกษา" /> ทุนการศึกษา</label>
+            <label class="check-pill"><input type="checkbox" name="priority" value="อาชีพหลังเรียนจบ" /> อาชีพหลังเรียนจบ</label>
+            <label class="check-pill"><input type="checkbox" name="priority" value="การเดินทาง" /> การเดินทาง</label>
+            <label class="check-pill"><input type="checkbox" name="priority" value="ความชอบของตัวเอง" /> ความชอบของตัวเอง</label>
+            <label class="check-pill"><input type="checkbox" name="priority" value="ผู้ปกครองสนับสนุน" /> ผู้ปกครองสนับสนุน</label>
           </div>
         </div>
+
         <div class="field-item">
-          <label>7. ตอนนี้อยู่ขั้นไหนของการเลือกคณะ</label>
-          <select name="stage">
-            <option value="">-- ไม่ระบุ --</option>
+          <label for="input-stage">7. ตอนนี้อยู่ขั้นไหนของการเลือกคณะ</label>
+          <select id="input-stage">
+            <option value="">- ไม่ระบุ -</option>
             <option value="เพิ่งเริ่มหาข้อมูล">เพิ่งเริ่มหาข้อมูล</option>
-            <option value="กำลังเปรียบเทียบหลายที่">กำลังเปรียบเทียบหลายที่</option>
-            <option value="ตั้งใจสมัครแล้ว">ตั้งใจสมัครแล้ว</option>
-            <option value="รอผลสอบที่อื่นก่อน">รอผลสอบที่อื่นก่อน</option>
+            <option value="มีคณะในใจแล้วบ้าง">มีคณะในใจแล้วบ้าง</option>
+            <option value="กำลังตัดสินใจเลือกที่เรียน">กำลังตัดสินใจเลือกที่เรียน</option>
+            <option value="เตรียมพอร์ต/เตรียมสมัครแล้ว">เตรียมพอร์ต / เตรียมสมัครแล้ว</option>
           </select>
         </div>
+
         <div class="field-item">
-          <label>8. เคยทำงานสร้างสรรค์อะไรมาบ้าง</label>
-          <input type="text" name="experience" placeholder="วาดรูป / ออกแบบ / ตัดต่อ / ทำเกม / ยังไม่เคย..." />
-        </div>
-        <div class="field-item">
-          <label>9. อยากรับข่าวสารของคณะทางไหน</label>
-          <input type="text" name="contact" placeholder="LINE / IG / อีเมล..." />
+          <label for="input-work">8. เคยทำงานสร้างสรรค์อะไรมาบ้าง</label>
+          <input type="text" id="input-work" placeholder="เช่น วาดรูป, ตัดต่อวิดีโอ, ทำเกม" />
         </div>
 
         <div class="form-cta-group">
-          <button type="submit" class="action-btn">เผยพลังที่แท้จริง</button>
-          <button type="button" id="btn-skip-pass" class="ghost-btn">ข้ามขั้นตอนนี้</button>
+          <button type="submit" class="action-btn">บันทึกและดูพลังของฉัน</button>
+          <button type="button" id="btn-skip-pass" class="ghost-btn">ข้ามไปดูพลังเลย</button>
         </div>
       </form>
     </section>
 
-    <!-- 5. หน้าผลลัพธ์ (เรียงลงมาคลีนๆ ไม่มีกรอบครอบ + ล็อก 4 สาขาเดี่ยว) -->
+    <!-- 5. หน้าผลลัพธ์ -->
     <section id="screen-result" class="scene-box">
-      <span class="eyebrow-tag">AWAKENED FORM</span>
+      <span id="result-nickname-tag" class="eyebrow-tag">CHROMA RESULT</span>
 
-      <div class="result-artwork" id="result-char-slot">
-        <!-- แสดงรูปตัวละคร PNG รูปทรงอิสระ -->
-      </div>
+      <div class="result-artwork" id="result-visual"></div>
 
-      <h1 id="result-title" class="result-heading"></h1>
+      <h2 id="result-title" class="result-heading"></h2>
       <p id="result-code" class="result-code"></p>
-
       <p id="result-desc" class="result-desc"></p>
 
       <div id="result-keywords" class="keyword-strip"></div>
 
       <div class="career-box">
-        <span class="career-caption">สายอาชีพที่เข้ากับเรา</span>
+        <span class="career-caption">สายงานและบทบาทที่เข้ากัน</span>
         <p id="result-careers" class="career-items"></p>
       </div>
 
       <div class="result-cta-group">
-        <button id="btn-download" class="action-btn">บันทึกหน้าผลลัพธ์</button>
-        <button id="btn-restart" class="ghost-btn">เริ่มปลุกพลังใหม่อีกครั้ง</button>
-        <a href="#join-sdm" id="btn-register" class="text-link">สมัครรับข่าวกิจกรรมและทุนการศึกษา คณะดิจิทัลมีเดีย</a>
+        <button type="button" id="btn-replay" class="action-btn">เล่นใหม่อีกครั้ง</button>
       </div>
     </section>
 
